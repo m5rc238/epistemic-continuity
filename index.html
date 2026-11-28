@@ -3,154 +3,204 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Continuity Chat — Epistemic Continuity Interface</title>
+  <title>Continuity — Conversational Memory vs. Epistemic Continuity</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- ATMOSPHERIC GRADIENT MESH BACKDROP (Organic SVG Blobs) -->
+  <!-- Subtle Stripe Atmospheric Gradient Mesh (Upper Edge) -->
   <div class="mesh-backdrop" aria-hidden="true">
-    <svg viewBox="0 0 1440 360" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 1440 240" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <filter id="mesh-blur" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="55" />
+          <feGaussianBlur stdDeviation="50" />
         </filter>
       </defs>
-      <rect width="1440" height="360" fill="#f6f9fc" />
-      <g filter="url(#mesh-blur)" opacity="0.72">
-        <ellipse cx="180" cy="70" rx="340" ry="170" fill="#f5e9d4" />
-        <ellipse cx="470" cy="40" rx="260" ry="145" fill="#9b6829" opacity="0.32" />
-        <ellipse cx="760" cy="75" rx="330" ry="165" fill="#b9b9f9" />
-        <ellipse cx="1060" cy="55" rx="310" ry="155" fill="#533afd" opacity="0.58" />
-        <ellipse cx="1310" cy="95" rx="270" ry="150" fill="#ea2261" opacity="0.5" />
-        <ellipse cx="940" cy="145" rx="220" ry="110" fill="#f96bee" opacity="0.34" />
+      <rect width="1440" height="240" fill="#f6f9fc" />
+      <g filter="url(#mesh-blur)" opacity="0.58">
+        <ellipse cx="180" cy="40" rx="340" ry="130" fill="#f5e9d4" />
+        <ellipse cx="520" cy="20" rx="250" ry="110" fill="#9b6829" opacity="0.28" />
+        <ellipse cx="820" cy="50" rx="320" ry="130" fill="#b9b9f9" />
+        <ellipse cx="1120" cy="35" rx="300" ry="120" fill="#533afd" opacity="0.48" />
+        <ellipse cx="1340" cy="65" rx="240" ry="110" fill="#ea2261" opacity="0.4" />
       </g>
     </svg>
     <div class="mesh-fade"></div>
   </div>
 
-  <div class="page-shell">
-    <!-- TOP NAV FLOATING ON MESH -->
-    <header class="nav-bar">
-      <div class="nav-brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-            <circle cx="4" cy="4" r="2" fill="#ffffff" />
-            <circle cx="10" cy="4" r="2" fill="#b9b9f9" />
-            <circle cx="7" cy="10" r="2" fill="#533afd" />
-            <path d="M4 4L10 4L7 10Z" stroke="#ffffff" stroke-width="1" opacity="0.7" />
-          </svg>
-        </div>
-        <h1 class="brand-title">Continuity</h1>
-        <span class="pill-tag-soft tnum" id="nav-cp-pill">v1.2 · Active</span>
-      </div>
-
-      <nav class="nav-center" aria-label="Epistemic Mode">
-        <button type="button" class="mode-tab active" data-mode="substrate">Epistemic Substrate</button>
-        <button type="button" class="mode-tab" data-mode="flat">Flat Chat (Stateless)</button>
-      </nav>
-
-      <div class="nav-actions">
-        <button type="button" class="link-on-light" id="btn-compact">Simulate Compaction</button>
-        <button type="button" class="btn-primary-pill" id="btn-inject-conflict">Inject Parity Conflict</button>
-      </div>
-    </header>
-
-    <!-- EDITORIAL DISPLAY HEADER -->
-    <section class="hero-strip">
-      <div>
-        <h2 class="hero-title">A chatbot that remembers why it believes.</h2>
-        <p class="hero-subtitle">
-          Every assistant claim cites its underlying belief ledger. Contradictions pause silent generation and propagate loudly across dependent inferences.
-        </p>
-      </div>
-      <div class="hero-quick-actions">
-        <button type="button" class="btn-secondary-pill" id="btn-reset">Reset Session</button>
-      </div>
-    </section>
-
-    <!-- MAIN WORKSPACE: CHATBOT STREAM + DARK-APP SUBSTRATE INSPECTOR -->
-    <main class="workspace-grid">
-      <!-- LEFT: EPISTEMIC CHATBOT -->
-      <section class="chat-card" aria-label="Epistemic Chatbot">
-        <div class="chat-card-header">
-          <div>
-            <h3 class="chat-header-title">Release Readiness Assistant</h3>
+  <div class="app-shell">
+    <!-- LEFT SIDEBAR (Real LLM Chat History & Scenarios) -->
+    <aside class="sidebar" id="sidebar" aria-label="Conversations">
+      <div class="sidebar-top">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <circle cx="4" cy="4" r="2" fill="#ffffff" />
+              <circle cx="10" cy="4" r="2" fill="#b9b9f9" />
+              <circle cx="7" cy="10" r="2" fill="#533afd" />
+              <path d="M4 4L10 4L7 10Z" stroke="#ffffff" stroke-width="1" opacity="0.7" />
+            </svg>
           </div>
-          <div class="chat-header-meta caption-tnum">
-            <span id="chat-mode-badge"><span class="status-dot dot-indigo"></span> Grounded Substrate</span>
-            <span id="chat-cal-summary">Calibration 92%</span>
+          <span class="brand-name">Continuity</span>
+          <span class="pill-tag-soft">ECF Lab</span>
+        </div>
+        <button type="button" class="btn-sidebar-action" id="btn-replay-step">
+          Step-by-Step Replay
+        </button>
+      </div>
+
+      <div class="sidebar-section-label micro-cap">All 5 Memory Failure Modes (A–E)</div>
+      <nav class="scenario-list" id="scenario-list"></nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-legend-title micro-cap">What to Compare</div>
+        <div class="legend-item">
+          <span class="status-dot dot-ruby"></span>
+          <span><strong>Conversational Memory:</strong> retrieves past text, but silently drifts or treats guesses as facts.</span>
+        </div>
+        <div class="legend-item">
+          <span class="status-dot dot-indigo"></span>
+          <span><strong>Epistemic Continuity:</strong> preserves why beliefs exist, tracks uncertainty, and revises with accountability.</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN REAL LLM INTERFACE -->
+    <div class="main-area">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="btn-mobile-menu" id="btn-mobile-menu" aria-label="Toggle conversations menu" aria-controls="sidebar">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M2.5 4.5H15.5M2.5 9H15.5M2.5 13.5H15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </button>
+          <div class="topbar-titles">
+            <h1 class="conv-title" id="conv-title">Job Offer Decision: Remote Startup vs. Big Tech</h1>
+            <span class="conv-subtitle" id="conv-subtitle">Tests Uncertainty Continuity, Inferential Revision &amp; False Accumulation</span>
           </div>
         </div>
+        <div class="topbar-right">
+          <div class="view-switcher" role="tablist" aria-label="View Mode">
+            <button type="button" class="view-tab active" data-view="split">Side-by-Side</button>
+            <button type="button" class="view-tab" data-view="memory">Memory Only</button>
+            <button type="button" class="view-tab" data-view="epistemic">Epistemic Only</button>
+          </div>
+          <button type="button" class="btn-subtle-pill" id="btn-compare-diff">Compare Diff</button>
+          <button type="button" class="btn-subtle-pill" id="btn-export-md">Export MD</button>
+          <button type="button" class="btn-secondary-pill" id="btn-toggle-drawer">Inspect Epistemic State</button>
+        </div>
+      </header>
 
-        <div class="freeze-banner" id="freeze-banner">
-          <span><strong>Cognitive State Frozen</strong> — Execution paused for human-in-the-loop epistemic inspection.</span>
-          <button type="button" class="btn-on-dark" id="btn-banner-thaw">Thaw &amp; Resume</button>
+      <!-- TWO-PANE LLM COMPARISON STAGE -->
+      <div class="stage-wrap">
+        <div class="chat-columns view-split" id="chat-columns">
+
+          <!-- LEFT PANE: STANDARD LLM + CONVERSATIONAL MEMORY -->
+          <section class="llm-pane pane-memory" id="pane-memory" aria-label="Standard LLM with Conversational Memory">
+            <div class="pane-header">
+              <div class="pane-model">
+                <span class="model-avatar avatar-memory">M</span>
+                <div class="pane-model-text">
+                  <div class="pane-title">Standard LLM + Conversational Memory</div>
+                  <div class="pane-meta caption-tnum">Simulated continuity · RAG / Memory buffer</div>
+                </div>
+              </div>
+              <div class="pane-score-pill score-fail caption-tnum" id="memory-score-pill">3 epistemic failures</div>
+            </div>
+
+            <div class="chat-scroll" id="stream-memory"></div>
+          </section>
+
+          <!-- RIGHT PANE: LLM + EPISTEMIC CONTINUITY (ECF) -->
+          <section class="llm-pane pane-epistemic" id="pane-epistemic" aria-label="LLM with Epistemic Continuity">
+            <div class="pane-header">
+              <div class="pane-model">
+                <span class="model-avatar avatar-epistemic">E</span>
+                <div class="pane-model-text">
+                  <div class="pane-title">LLM + Epistemic Continuity (ECF)</div>
+                  <div class="pane-meta caption-tnum">Structurally maintained · 5 dimensions tracked</div>
+                </div>
+              </div>
+              <div class="pane-score-pill score-pass caption-tnum" id="epistemic-score-pill">Coherence 98% · 0 drift</div>
+            </div>
+
+            <div class="chat-scroll" id="stream-epistemic"></div>
+          </section>
+
         </div>
 
-        <div class="chat-stream" id="chat-stream"></div>
+        <!-- COLLAPSIBLE RIGHT DRAWER: LIVE EPISTEMIC LEDGER & 4 ECF PROPERTIES -->
+        <aside class="state-drawer" id="state-drawer" aria-label="Epistemic Continuity State">
+          <div class="drawer-dark-head">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <div>
+                <div class="drawer-title">Epistemic State</div>
+                <div class="drawer-sub">Why the right LLM stayed coherent</div>
+              </div>
+              <button type="button" class="btn-on-dark" id="btn-close-drawer">Close</button>
+            </div>
 
-        <div class="chat-composer-wrap">
-          <div class="prompt-suggestions">
-            <button type="button" class="suggestion-chip" data-prompt="Switch primary deployment to EU-Central (Frankfurt) for launch.">Switch deployment to EU-Central</button>
-            <button type="button" class="suggestion-chip" data-prompt="Can we still deploy on Friday?">Can we deploy Friday?</button>
-            <button type="button" class="suggestion-chip" data-prompt="Add SLA requirement: 99.95% uptime across regions.">Add 99.95% SLA commitment</button>
+            <div class="ecf-mini-grid">
+              <div class="ecf-mini-cell">
+                <div class="ecf-mini-label">Persistence</div>
+                <div class="ecf-mini-val tnum" id="ecf-persistence">100%</div>
+              </div>
+              <div class="ecf-mini-cell">
+                <div class="ecf-mini-label">Coherence</div>
+                <div class="ecf-mini-val tnum" id="ecf-coherence">98%</div>
+              </div>
+              <div class="ecf-mini-cell">
+                <div class="ecf-mini-label">Traceability</div>
+                <div class="ecf-mini-val tnum" id="ecf-traceability">100%</div>
+              </div>
+              <div class="ecf-mini-cell">
+                <div class="ecf-mini-label">Revisability</div>
+                <div class="ecf-mini-val tnum" id="ecf-revisability">Accountable</div>
+              </div>
+            </div>
           </div>
-          <form class="composer-form" id="chat-form">
+
+          <div class="drawer-body">
+            <div class="drawer-section-title micro-cap">Tracked Epistemic Ledger (5 Dimensions)</div>
+            <div id="drawer-ledger"></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- REAL LLM BOTTOM COMPOSER (Send to Both Models Simultaneously) -->
+      <footer class="composer-bar">
+        <div class="composer-inner">
+          <div class="composer-chips" id="composer-chips"></div>
+          <form class="composer-box" id="composer-form">
             <input
               type="text"
-              class="text-input"
-              id="chat-input"
-              placeholder="Ask a question or assert a new commitment…"
+              class="composer-input"
+              id="composer-input"
+              placeholder="Send a follow-up message to both LLMs simultaneously to test how each responds…"
               autocomplete="off"
             />
-            <button type="submit" class="btn-primary-pill" id="btn-send">Send</button>
+            <div class="composer-actions">
+              <button type="button" class="link-on-light caption-tnum" id="btn-next-turn" style="display:none;">Next Turn →</button>
+              <button type="submit" class="btn-primary-pill" id="btn-send">Send to Both</button>
+            </div>
           </form>
         </div>
-      </section>
+      </footer>
+    </div>
+  </div>
 
-      <!-- RIGHT: DARK-APP SUBSTRATE TELEMETRY + TABULAR BELIEF LEDGER -->
-      <aside class="inspector-col" aria-label="Epistemic Substrate Inspector">
-        <!-- Dark Navy Featured Card (#1c1e54) -->
-        <section class="dark-substrate-card">
-          <div class="dark-card-head">
-            <h3 class="dark-card-title">Epistemic Substrate</h3>
-            <button type="button" class="btn-on-dark" id="btn-freeze-toggle">Freeze State</button>
-          </div>
-
-          <div class="metrics-grid">
-            <div class="metric-cell">
-              <div class="metric-label">Stability (ASI)</div>
-              <div class="metric-value tnum" id="metric-asi">0.96</div>
-            </div>
-            <div class="metric-cell">
-              <div class="metric-label">Semantic Drift</div>
-              <div class="metric-value tnum" id="metric-drift">0.04</div>
-            </div>
-            <div class="metric-cell">
-              <div class="metric-label">Active / Retracted</div>
-              <div class="metric-value tnum" id="metric-counts">6 / 0</div>
-            </div>
-          </div>
-
-          <div class="metric-label" style="margin-bottom:6px;">Diachronic Checkpoints (click to inspect snapshot)</div>
-          <div class="scrubber-strip" id="checkpoint-scrubber"></div>
-        </section>
-
-        <!-- White Tabular Belief Ledger -->
-        <section class="ledger-card">
-          <div class="ledger-head">
-            <h3 class="ledger-title">Belief Ledger</h3>
-            <label class="caption-tnum" style="display:inline-flex; align-items:center; gap:6px; color:var(--color-ink-mute); cursor:pointer;">
-              <input type="checkbox" id="chk-hide-retracted" /> Hide retracted
-            </label>
-          </div>
-
-          <div class="ledger-body" id="ledger-list"></div>
-
-          <div class="lineage-footer" id="lineage-footer"></div>
-        </section>
-      </aside>
-    </main>
+  <!-- COMPARE DIFF MODAL (Conversational Memory vs. Epistemic Continuity) -->
+  <div class="diff-modal" id="diff-modal" role="dialog" aria-modal="true" aria-labelledby="diff-modal-title">
+    <div class="diff-modal-card">
+      <div class="diff-modal-head">
+        <div>
+          <div class="diff-modal-title" id="diff-modal-title">Conversational Memory vs. Epistemic Continuity</div>
+          <div class="diff-modal-sub">Side-by-side epistemic diff for the active scenario</div>
+        </div>
+        <button type="button" class="btn-on-dark" id="btn-close-diff-modal">Close</button>
+      </div>
+      <div class="diff-modal-body" id="diff-modal-body"></div>
+    </div>
   </div>
 
   <script src="app.js"></script>
