@@ -79,3 +79,17 @@ python3 -m http.server 8000
 ```
 
 Then open [http://localhost:8000](http://localhost:8000) in your browser.
+
+---
+
+## Shareable Agent Skill (`skill/epistemic-continuity/`)
+
+Want to use Epistemic Continuity inside **Antigravity**, **Claude Code**, **Cursor**, or any `SKILL.md`-compatible agent? Copy `skill/epistemic-continuity/` into your `.agents/skills/` or `~/.agents/skills/` folder:
+
+```bash
+cp -r skill/epistemic-continuity ~/.agents/skills/epistemic-continuity
+```
+
+The skill bundles:
+- [`SKILL.md`](skill/epistemic-continuity/SKILL.md) — Epistemic Continuity Framework (ECF) protocol guarding against all 5 failure modes (`A–E`).
+- [`scripts/ledger.py`](skill/epistemic-continuity/scripts/ledger.py) — Deterministic micro-harness maintaining `.epistemic/ledger.json` with `init`, `add`, `retract` (transitive blast-radius propagation), `status`, and `audit`.
